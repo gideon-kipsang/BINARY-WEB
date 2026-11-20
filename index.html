@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BINARY/WEB — Demo Platform</title>
+<style>
+:root{--bg:#080d16;--panel:#111a29;--panel2:#172235;--line:#29374d;--muted:#91a0b6;--text:#f0f4fb;--green:#09c58d;--red:#f04468;--blue:#8295ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px system-ui,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}
+header{height:66px;background:#0d1421;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:3}
+.logo{font-weight:900;font-size:21px;letter-spacing:.5px}.logo span{color:var(--green)}.tag{font-size:10px;font-weight:800;letter-spacing:1px;border-radius:20px;background:#12372e;color:#5be7b8;padding:7px 10px}
+main{max-width:1200px;margin:auto;padding:20px}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:12px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px}.authwrap{max-width:440px;margin:48px auto}.authwrap h1{margin:0 0 8px}.field{margin:13px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:7px}.field input,.field select{width:100%;background:#0b1320;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:9px;outline:none}.btn{border:0;border-radius:9px;padding:12px 15px;font-weight:750}.primary{background:var(--green);color:#04271e}.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:var(--red);color:white}.full{width:100%}.linkbtn{background:none;color:#69e6bc;border:0;padding:10px 0}.notice{background:#30291c;color:#ffdc98;border-radius:9px;padding:11px;font-size:12px;line-height:1.5;margin:13px 0}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.navbtn{background:var(--panel);border:1px solid var(--line);color:var(--muted);border-radius:9px;padding:10px 14px}.navbtn.active{color:#63e8bc;border-color:#16775a;background:#12342e}
+.grid{display:grid;grid-template-columns:1.6fr .9fr;gap:15px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.marketprice{font-size:27px;font-weight:850;margin:8px 0}.chart{height:240px;width:100%;display:block;background:linear-gradient(#111e2d,#101725);border-radius:10px}.tradebuttons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}.tradebuttons button{padding:15px;color:white;font-weight:850;border-radius:9px}.green{background:#08ae7e}.red{background:#e93660}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.stat{background:var(--panel2);border-radius:9px;padding:11px}.stat b{display:block;font-size:17px;margin-top:5px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}th{color:var(--muted)}
+.balance{font-weight:800;color:var(--green)}.topright{display:flex;align-items:center;gap:13px}.cardtitle{margin:0 0 14px}.footer{text-align:center;color:var(--muted);font-size:11px;padding:24px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:12px}.authwrap{margin:25px auto}.chart{height:205px}}
+</style>
+</head>
+<body>
+<header><div class="logo">BINARY<span>/</span>WEB</div><div class="topright"><span class="tag">DEMO ONLY</span><span id="headerUser" class="small muted"></span><button id="logoutBtn" class="btn secondary hidden">Sign out</button></div></header>
+<main>
+<section id="authView" class="authwrap panel">
+ <h1 id="authTitle">Welcome back</h1><p class="muted">Sign in to your BINARY/WEB practice account.</p>
+ <div id="authError" class="notice hidden"></div>
+ <form id="authForm">
+  <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="email" required maxlength="254"></div>
+  <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required minlength="12" maxlength="200"></div>
+  <button class="btn primary full" id="authSubmit">Sign in</button>
+ </form>
+ <button class="linkbtn" id="toggleAuth">Need an account? Register</button>
+ <div class="notice">This is a demo platform using virtual USD only. Do not enter payment-card, bank or M-Pesa details.</div>
+</section>
+
+<section id="appView" class="hidden">
+ <nav>
+  <button class="navbtn active" data-page="trade">Trading</button>
+  <button class="navbtn" data-page="history">Trade history</button>
+  <button class="navbtn" data-page="wallet">Wallet</button>
+  <button class="navbtn hidden" id="adminNav" data-page="admin">Admin</button>
+ </nav>
+ <section id="tradePage">
+  <div class="grid">
+   <div class="panel">
+    <div class="small muted">SIMULATED MARKET FEED</div><div class="marketprice" id="price">9,555.92</div>
+    <canvas id="chart" class="chart" width="900" height="300"></canvas>
+    <div class="stats"><div class="stat"><span class="small muted">Account balance</span><b id="balance" class="balance">$1,000.00</b></div><div class="stat"><span class="small muted">Last digit</span><b id="digit">2</b></div><div class="stat"><span class="small muted">Account type</span><b>Demo</b></div></div>
+   </div>
+   <div class="panel">
+    <h3 class="cardtitle">Practice trade</h3>
+    <div class="field"><label>Product</label><select id="product"><option value="even_odd">Even / Odd</option><option value="over_under">Over / Under</option><option value="market_direction">Market direction</option></select></div>
+    <div class="field"><label>Stake (USD)</label><input id="stake" type="number" min="1" max="1000" value="10"></div>
+    <div class="field"><label>Demo multiplier</label><select id="multiplier"><option value="2">2x</option><option value="1.5">1.5x</option><option value="3">3x</option></select></div>
+    <div class="tradebuttons" id="tradeButtons"><button class="green" data-choice="Even">EVEN</button><button class="red" data-choice="Odd">ODD</button></div>
+    <div id="tradeMessage" class="small muted" aria-live="polite">Results are randomly simulated for practice.</div>
+    <div class="notice">No real market orders, deposits, withdrawals or cash payouts. Prices and outcomes are simulated.</div>
+   </div>
+  </div>
+ </section>
+ <section id="historyPage" class="panel hidden"><h3 class="cardtitle">Your demo trade history</h3><div id="historyTable" class="tablewrap muted">Loading…</div></section>
+ <section id="walletPage" class="panel hidden"><h3 class="cardtitle">Virtual USD wallet</h3><div id="walletBalance" class="marketprice balance">$1,000.00</div><p class="muted">This balance is virtual and cannot be deposited, withdrawn or redeemed.</p><div class="notice">M-Pesa and bank payment features are not enabled in this demo.</div></section>
+ <section id="adminPage" class="panel hidden"><h3 class="cardtitle">Admin / staff user overview</h3><p class="muted small">Visible only to accounts assigned the staff or admin role by the server operator.</p><div id="adminUsers" class="tablewrap muted">Loading users…</div></section>
+</section>
+</main>
+<div class="footer">BINARY/WEB · Version 3 development preview · Virtual funds only</div>
+<script src="/app.js" defer></script>
+</body></html>
